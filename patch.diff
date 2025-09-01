@@ -1,0 +1,33 @@
+--- a/frontend/components/form/FormSocialLink.vue
++++ b/frontend/components/form/FormSocialLink.vue
+@@ -19,13 +19,17 @@
+           animation="300"
+           ghost-class="opacity-0"
+           :handle="'.drag-handle'"
++          :move="checkMove"
+         >
+           <template #item="{ index }">
+             <div class="flex items-center space-x-5">
+               <Icon
+                 class="drag-handle -mr-2 cursor-grab select-none"
++                :class="[
++                  socialLinks[index].id ? 'cursor-grab' : 'cursor-not-allowed text-gray-400',
++                ]"
+                 :name="IconMap.GRIP"
+                 size="1em"
+                 :aria-label="('i18n.components._global.draggable_element')"
+               />
+               <IconClose @click="handleRemoveByIndex(index)" />
+               <FormItem
+                 v-slot="{ id, handleChange, handleBlur, errorMessage, value }"
+@@ -120,6 +124,10 @@
+   emit("updateList", socialLinks.value);
+ };
+ 
++function checkMove(evt: any) {
++  return !!evt.draggedContext.element.id;
++}
++
+ function addNewLink() {
+   const newLink = {
+     link: "",
